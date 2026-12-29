@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Chatterpreter – Live Chat Translator for YouTube",
+  "version": "1.0.0",
+  "description": "Translate Japanese live chat and replays into English or Traditional Chinese on your device. Choose a glossary for your stream.",
+  "minimum_chrome_version": "138",
+  "permissions": ["offscreen", "storage"],
+  "background": {
+    "service_worker": "src/toolbar.js"
+  },
+  "action": {
+    "default_title": "Chatterpreter",
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/live_chat*"
+      ],
+      "js": [
+        "src/messages.js",
+        "src/packs.js",
+        "src/reactions.js",
+        "src/glossary.js",
+        "src/queue.js",
+        "src/view.js",
+        "src/main.js"
+      ],
+      "css": [
+        "src/styles.css"
+      ],
+      "all_frames": true,
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.youtube.com/live_chat*"],
+      "js": ["src/theme.js", "src/settings.js", "src/topics.js", "src/bridge.js"],
+      "all_frames": true,
+      "run_at": "document_start",
+      "world": "ISOLATED"
+    }
+  ],
+  "short_name": "Chatterpreter",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  }
+}

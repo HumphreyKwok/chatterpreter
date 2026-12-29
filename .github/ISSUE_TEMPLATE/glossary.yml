@@ -1,0 +1,24 @@
+name: Suggest a game, hobby or translation
+description: Add community vocabulary or correct an existing translation.
+title: "[Glossary] "
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Game, hobby or existing glossary
+      placeholder: Photography
+    validations:
+      required: true
+  - type: textarea
+    id: terms
+    attributes:
+      label: Japanese terms and suggested translations
+      description: Include Traditional Chinese, English or both. One example per line is fine.
+      placeholder: "単焦点レンズ / 定焦鏡 / prime lens"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: When do people use these terms?
+      description: A made-up example or a public reference helps. Omit usernames and private chat logs.

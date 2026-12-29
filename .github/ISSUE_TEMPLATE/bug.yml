@@ -1,0 +1,32 @@
+name: Report a bug
+description: Tell us what happened in the menu, live chat or a replay.
+title: "[Bug] "
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Chrome version, operating system and Chatterpreter version
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did this happen?
+      options:
+        - Live chat
+        - Chat replay
+        - Toolbar menu
+        - Installation or update
+    validations:
+      required: true
+  - type: input
+    id: preferences
+    attributes:
+      label: Target language and glossary
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Include expected and actual results. Omit usernames, private links and personal details.
+    validations:
+      required: true

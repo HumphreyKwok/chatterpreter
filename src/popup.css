@@ -1,0 +1,78 @@
+html {
+  color-scheme: light dark;
+  --ink: light-dark(#15161a, #f5f6f7);
+  --paper: light-dark(#fff, #222326);
+  --dim: light-dark(#60636b, #c3c6cb);
+  --line: light-dark(#e4e5e8, #393b40);
+  --control: light-dark(#f2f3f5, #323439);
+  --accent: light-dark(#187758, #78deb4);
+  font: 13px/1.4 system-ui, "PingFang TC", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+body { width: 310px; margin: 0; font: inherit; }
+header, label, footer { display: flex; align-items: center; }
+header { gap: 9px; padding: 17px 19px 15px; border-bottom: 1px solid var(--line); }
+picture, img { display: block; }
+fieldset { margin: 0; padding: 0 19px 17px; border: 0; min-width: 0; }
+legend { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; }
+label { justify-content: space-between; font-weight: 500; }
+.primary { padding: 17px 0 15px; font-size: 15px; font-weight: 620; letter-spacing: -.3px; cursor: pointer; }
+label:last-child { margin-top: 8px; }
+input, select { appearance: none; cursor: pointer; margin: 0; border: 0; }
+input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+input {
+  border-radius: 12px;
+  padding: 3px;
+  width: 40px;
+  height: 23px;
+  background: light-dark(#92979d, #696d74);
+}
+input::before {
+  content: "";
+  display: block;
+  border-radius: 50%;
+  width: 17px;
+  height: 17px;
+  background: white;
+}
+input:checked { background: var(--accent); }
+input:checked::before { transform: translateX(17px); background: var(--paper); }
+@media (prefers-reduced-motion: no-preference) {
+  input::before { transition: transform 120ms ease-out; }
+}
+select {
+  appearance: auto;
+  box-sizing: border-box;
+  width: 152px;
+  min-width: 0;
+  height: 33px;
+  border-radius: 7px;
+  padding-inline: 9px 6px;
+  font: inherit;
+  background: var(--control);
+  color: var(--ink);
+  text-overflow: ellipsis;
+}
+select:hover { background: var(--line); }
+footer {
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 17px;
+  font-variant-numeric: tabular-nums;
+  padding: 12px 19px;
+  color: var(--dim);
+  gap: 9px;
+}
+footer::before {
+  content: "";
+  flex: 0 0 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dim);
+}
+footer[data-live]::before { background: var(--accent); }
+@media (forced-colors: active) {
+  input { appearance: auto; }
+  input::before { content: none; }
+}

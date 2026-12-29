@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <title>Chatterpreter</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="settings.js"></script>
+  <script defer src="topics.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="../icons/48-white.png">
+      <img src="../icons/48.png" alt="" width="26" height="26">
+    </picture>
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="../media/wordmark-dark.svg">
+      <img src="../media/wordmark.svg" alt="Chatterpreter" width="132" height="19">
+    </picture>
+  </header>
+  <main>
+    <fieldset disabled>
+      <legend>Translation settings</legend>
+      <label class="primary">
+        Translate Japanese chat
+        <input type="checkbox" role="switch" id="enabled">
+      </label>
+      <label>Translate to
+        <select id="target">
+          <option value="en">English</option>
+          <option value="zh-Hant" lang="zh-Hant">繁體中文</option>
+        </select>
+      </label>
+      <label>Glossary
+        <select id="topic">
+          <option value="general">General</option>
+        </select>
+      </label>
+    </fieldset>
+  </main>
+  <footer><span id="status" role="status">Loading settings…</span></footer>
+</body>
+</html>

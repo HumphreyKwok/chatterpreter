@@ -1,0 +1,21 @@
+#chatterpreter-download {
+  position: fixed;
+  z-index: 10000;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border: 1px solid #777;
+  border-radius: 20px;
+  font: 500 13px/18px Roboto, sans-serif;
+  white-space: nowrap;
+  background: #191919;
+  color: white;
+  cursor: pointer;
+}
+html[dark] #chatterpreter-download { background: white; color: #191919; }
+.chat-translator-line {
+  font-family: Roboto, "PingFang TC", "Noto Sans TC", sans-serif;
+  overflow-wrap: anywhere;
+}
+.chat-translator-hidden { display: none !important; }
