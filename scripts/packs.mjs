@@ -15,7 +15,7 @@ export function validatePack(pack, file) {
   if (!Array.isArray(pack.terms) || !pack.terms.length || pack.terms.length > 1500) fail('use 1 to 1500 terms');
   const seen = new Set();
   for (const [i, row] of pack.terms.entries()) {
-    if (!Array.isArray(row) || row.length !== 3 || !clean(row[0], 160) ||
+    if (!Array.isArray(row) || ![3, 5].includes(row.length) || !clean(row[0], 160) ||
         !row.slice(1).some(Boolean) || !row.slice(1).every(v => v === null || clean(v, 100))) {
       fail('invalid term at row ' + (i + 1));
     }
@@ -26,7 +26,9 @@ export function validatePack(pack, file) {
       seen.add(key);
     }
   }
-  return pack;
+  // v1.0.0 rows shared one Traditional translation. Let Chrome handle missing Simplified entries.
+  const terms = pack.terms.map(row => row.length === 3 ? [row[0], row[1], row[1], null, row[2]] : row);
+  return { ...pack, terms };
 }
 function readPacks() {
   const files = readdirSync(directory).filter(f => f.endsWith('.json')).sort();

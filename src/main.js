@@ -6,6 +6,8 @@
   const CHAT_ENDPOINT = '/youtubei/v1/live_chat/get_live_chat';
   const BACKLOG_ON_START = 25;
   const SEEK_GAP_MS = 60_000;
+  // Keep the output locale in settings and on each rendered line. Chrome accepts script-level targets.
+  const engines = { en: 'en', 'zh-HK': 'zh-Hant', 'zh-TW': 'zh-Hant', 'zh-Hans': 'zh' };
 
   let settings;
   let state = 'off';
@@ -78,7 +80,7 @@
     try {
       const created = await Translator.create({
         sourceLanguage: 'ja',
-        targetLanguage: settings.target,
+        targetLanguage: engines[settings.target],
         monitor: (monitor) =>
           monitor.addEventListener('downloadprogress', (event) => {
             if (session !== startingSession) return;
@@ -115,7 +117,7 @@
     if (typeof detail !== 'string' || detail.length > 150) return;
     let next;
     try { next = JSON.parse(detail); } catch { return; }
-    if (typeof next?.enabled !== 'boolean' || !['en', 'zh-Hant'].includes(next.target) ||
+    if (typeof next?.enabled !== 'boolean' || typeof next.target !== 'string' || !Object.hasOwn(engines, next.target) ||
         !(next.topic === 'general' || packs.some(p => p.id === next.topic))) return;
     if (settings?.enabled === next.enabled && settings.target === next.target && settings.topic === next.topic) return;
     if (settings?.enabled) turnOff('Translation is off');

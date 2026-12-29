@@ -3,13 +3,13 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 for (const file of ['messages', 'packs', 'reactions', 'glossary', 'queue']) require('../src/' + file + '.js');
 const { packs, messages, createGlossary, createQueue } = globalThis.__chatTranslator;
-const translateMessage = createGlossary('zh-Hant', 'endfield');
+const translateMessage = createGlossary('zh-HK', 'endfield');
 const unexpected = (text) => assert.fail('Unexpected engine call for ' + text);
 const convert = (raw, translate = unexpected) => translateMessage(messages.toKey(raw), translate);
 
 test('every glossary spelling works without starting a translation job', async () => {
   for (const pack of packs) {
-    for (const [target, column] of [['zh-Hant', 1], ['en', 2]]) {
+    for (const [target, column] of [['zh-HK', 1], ['zh-TW', 2], ['zh-Hans', 3], ['en', 4]]) {
       const localize = createGlossary(target, pack.id);
       for (const row of pack.terms) {
         if (!row[column]) continue;
@@ -21,9 +21,16 @@ test('every glossary spelling works without starting a translation job', async (
   }
 });
 
-test('Hong Kong and Taiwan chat reactions, titles and game jargon', async () => {
+test('legacy terms preserve Traditional and English without leaking Traditional into Simplified', async () => {
+  const { validatePack } = await import('../scripts/packs.mjs');
+  const pack = { id: 'test', name: 'Test', game: false, terms: [['飛行機', '飛機', 'plane']] };
+  assert.deepEqual(validatePack(pack, 'test.json').terms, [['飛行機', '飛機', '飛機', null, 'plane']]);
+  assert.throws(() => validatePack({ ...pack, terms: [['飛行機', '飛機', null, 'plane']] }, 'test.json'), /invalid term/);
+});
+
+test('Hong Kong chat reactions, titles and game jargon', async () => {
   for (const [input, expected] of [
-    ['これは草', '笑死'], ['まじかよ！？', '真係㗎！？'], ['やばい', '太扯了'],
+    ['これは草', '笑死'], ['まじかよ！？', '真係㗎！？'], ['やばい', '好誇張'],
     ['スーちゃんかわいい！', '祀好可愛！'], ['チェンかっこいい', '陳千語好型'],
     ['管理人さーん！', '管理員！'], ['管理人さん強いｗｗ', '管理員好勁'],
     ['ワルファリンキター', '華法琳嚟喇'], ['ゾアンで草', '莊方宜，笑死'],
@@ -34,6 +41,26 @@ test('Hong Kong and Taiwan chat reactions, titles and game jargon', async () => 
     ['きたー！🇭🇰', '嚟喇！🇭🇰'], ['きたー🎉', '嚟喇🎉'],
   ]) assert.equal(await convert(input), expected, input);
   assert.match(await convert('ｷﾀ━━━━(ﾟ∀ﾟ)━━━━!!'), /嚟喇.*∀.*！！/u);
+});
+
+test('chat reactions, gaming slang, names and photography terms use the selected region', async () => {
+  for (const [index, target] of ['zh-HK', 'zh-TW', 'zh-Hans'].entries()) {
+    const localize = createGlossary(target, 'endfield');
+    for (const [input, ...expected] of [
+      ['まじかよ！？', '真係㗎！？', '真的假的！？', '真的吗！？'],
+      ['やばい', '好誇張', '太扯了', '太夸张了'],
+      ['ありがとう', '多謝晒', '謝謝啦', '谢谢'],
+      ['ワルファリンキター', '華法琳嚟喇', '華法琳來啦', '华法琳来了'],
+      ['管理人さん強い', '管理員好勁', '管理員超強', '管理员好强'],
+      ['ペリカは？', '佩麗卡呢？', '佩麗卡呢？', '佩丽卡呢？'],
+      ['引くしかねぇ', '唔抽唔得', '非抽不可', '非抽不可'],
+      ['きたー🎉', '嚟喇🎉', '來啦🎉', '来了🎉'],
+    ]) assert.equal(await localize(messages.toKey(input), unexpected), expected[index], target + ' ' + input);
+    assert.equal(await createGlossary(target, 'photography')('一眼レフ', unexpected),
+      ['單反相機', '單眼相機', '单反相机'][index]);
+    assert.equal(await localize('ペリカが好き', async () => 'ZQ1 太給力了'),
+      ['佩麗卡超正', '佩麗卡超讚', '佩丽卡太棒了'][index]);
+  }
 });
 
 test('Chrome results use local terms before restoring names and can reorder markers', async () => {
@@ -82,6 +109,35 @@ test('repeated prefetched keys share work, with visible messages first', async (
   queue.request('first', viewer(value => seen.push(value)));
   assert.deepEqual(calls, ['first', 'new', 'middle', 'last']);
   assert.deepEqual(seen, ['first', 'new', 'middle', 'first']);
+});
+
+test('a pending Traditional translation cannot block or unlock the Simplified queue after switching', async () => {
+  const queue = newQueue();
+  const seen = [];
+  let finishTraditional, finishSimplified;
+  const display = viewer(value => seen.push(value));
+  queue.start(() => new Promise(resolve => { finishTraditional = resolve; }));
+  queue.request('管理人', display);
+  queue.stop();
+  const started = [];
+  queue.start(key => {
+    started.push(key);
+    if (key === '管理人') return '管理员';
+    if (key === 'ペリカ') return new Promise(resolve => { finishSimplified = resolve; });
+    return '谢谢';
+  });
+  queue.request('管理人', display);
+  await tick();
+  assert.deepEqual(seen, ['管理员']);
+  queue.request('ペリカ', display);
+  finishTraditional('管理員');
+  await tick();
+  queue.request('ありがとう', display);
+  await tick();
+  assert.deepEqual(started, ['管理人', 'ペリカ']);
+  finishSimplified('佩丽卡');
+  await tick();
+  assert.deepEqual(seen, ['管理员', '佩丽卡', '谢谢']);
 });
 
 test('a stopped or discarded job cannot take over a new request for the same key', async () => {

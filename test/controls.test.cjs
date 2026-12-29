@@ -42,11 +42,30 @@ test('turning the popup switch off wins over a pending status reply and a failed
   assert.deepEqual(saved.map(item => item.enabled), [true, false]);
   assert.equal(status.textContent, 'Translation is off');
   reject = true;
-  target.value = 'zh-Hant';
+  target.value = 'zh-TW';
   fields.dispatchEvent(new Event('change'));
   await tick();
   assert.equal(target.value, 'en');
   assert.match(status.textContent, /Could not save/);
+});
+
+test('a tab with no connected chat script gets refresh guidance after an update', async () => {
+  const status = { parentElement: { toggleAttribute() {} } };
+  const fields = new EventTarget();
+  const inputs = { fieldset: fields, '#enabled': {}, '#topic': {}, '#target': {}, '#status': status };
+  run('popup.js', {
+    document: { querySelector: id => inputs[id] },
+    __chatTranslator: { packs: [], settings: {
+      load: async () => ({ enabled: true, topic: 'general', target: 'zh-Hans' }),
+    } },
+    chrome: { tabs: {
+      query: async () => [{ id: 42 }],
+      sendMessage: async () => { throw Error('Receiving end does not exist'); },
+    } },
+    clearTimeout, setTimeout: () => {},
+  });
+  await tick();
+  assert.match(status.textContent, /refresh YouTube/i);
 });
 
 function translator(create) {
@@ -83,7 +102,7 @@ test('changing language while starting destroys the stale translator and restore
   send(true);
   send(true);
   send(true, 'invalid');
-  send(true, 'zh-Hant');
+  send(true, 'zh-HK');
   assert.equal(pending.length, 2);
   pending[1]();
   await tick();
@@ -91,10 +110,23 @@ test('changing language while starting destroys the stale translator and restore
   await tick();
   assert.deepEqual(destroyed, ['en']);
   assert.match(events.at(-1), /^On/);
-  send(false, 'zh-Hant');
+  send(false, 'zh-HK');
   assert.deepEqual(destroyed, ['en', 'zh-Hant']);
   assert.deepEqual(calls, ['clear', 'clear']);
   assert.equal(events.at(-1), 'Translation is off');
+});
+
+test('both Traditional options restart with the Traditional engine and Simplified uses zh', async () => {
+  const engines = [];
+  const { send } = translator(async ({ targetLanguage }) => {
+    engines.push(targetLanguage);
+    return { destroy() {} };
+  });
+  for (const target of ['zh-HK', 'zh-TW', 'zh-Hans', 'en']) {
+    send(true, target);
+    await tick();
+  }
+  assert.deepEqual(engines, ['zh-Hant', 'zh-Hant', 'zh', 'en']);
 });
 
 test('only a blocked first download prompts in chat and the prompt goes away on activation', async () => {

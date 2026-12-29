@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Chatterpreter – Live Chat Translator for YouTube",
-  "version": "1.0.0",
-  "description": "Translate Japanese live chat and replays into English or Traditional Chinese on your device. Choose a glossary for your stream.",
+  "version": "1.0.1",
+  "description": "Translate Japanese live chat and replays into English, Traditional Chinese (Hong Kong or Taiwan) or Simplified Chinese locally.",
   "minimum_chrome_version": "138",
   "permissions": ["offscreen", "storage"],
   "background": {

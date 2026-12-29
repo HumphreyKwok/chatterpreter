@@ -1,13 +1,11 @@
-# Chatterpreter
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/banner-dark.png">
+  <img src="media/banner-light.png" width="100%" alt="Chatterpreter — Live chat translator">
+</picture>
 
-Read Japanese YouTube live chat and replays in **English** or **繁體中文**. Chrome translates on your device. Chatterpreter handles common reactions, Hong Kong Cantonese, Taiwanese expressions and community vocabulary. No account or API key required.
+**Chatterpreter** translates Japanese YouTube live chat and replays into **English**, **繁體中文（香港）**, **繁體中文（台灣）** or **簡體中文**. Translation runs on your device without an account or API key.
 
 [Download the latest ZIP](https://github.com/HumphreyKwok/chatterpreter/releases/latest/download/chatterpreter.zip) · [Request a glossary](https://github.com/HumphreyKwok/chatterpreter/issues/new?template=glossary.yml) · [Report a bug](https://github.com/HumphreyKwok/chatterpreter/issues/new?template=bug.yml)
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="media/popup-dark.png">
-  <img src="media/popup-light.png" width="310" alt="Chatterpreter toolbar menu with Japanese chat translation enabled, Traditional Chinese and Endfield selected">
-</picture>
 
 ## Install in Chrome
 
@@ -21,23 +19,30 @@ To update an unpacked install, replace the files in the same folder, click **Rel
 
 ## Translate chat
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/popup-dark.png">
+  <img src="media/popup-light.png" width="310" alt="Chatterpreter with Hong Kong Traditional Chinese and the Endfield glossary selected">
+</picture>
+
 Click the mask in the Chrome toolbar. Choose a language and glossary, then turn on **Translate Japanese chat**. Use **General** for everyday chat, **Endfield** for game terms or **Photography** for camera vocabulary. These choices apply to all open and future YouTube chats in this Chrome profile.
 
 The first time you use a language, Chrome may need to download a language pack. If prompted, click **Download language pack** in the chat. The menu shows progress and timing for the active tab.
 
 Messages stay in Japanese until their translations are ready. Hover over a translation to read the original. YouTube emoji images appear at the end of the line. Turn the switch off to restore the original messages.
 
-### A few examples with Endfield selected
+### One chat, four ways to read it
 
-| Japanese | In chat |
-|---|---|
-| これは草 | 笑死 |
-| まじかよ！？ | 真係㗎！？ |
-| ペリカは？ | 佩麗卡呢？ |
-| ワルファリンキター | 華法琳嚟喇 |
-| 絶対引くぞ | 今次一定要抽 |
-| スキン | 造型 |
-| やばい | 太扯了 |
+| Japanese | 繁體中文（香港） | 繁體中文（台灣） | 簡體中文 | English |
+|---|---|---|---|---|
+| まじかよ！？ | 真係㗎！？ | 真的假的！？ | 真的吗！？ | Seriously!? |
+| ありがとう | 多謝晒 | 謝謝啦 | 谢谢 | Thanks |
+| やばい | 好誇張 | 太扯了 | 太夸张了 | No way |
+| 管理人さん！ | 管理員！ | 管理員！ | 管理员！ | Endministrator! |
+| 一眼レフ | 單反相機 | 單眼相機 | 单反相机 | SLR camera |
+
+The last two examples use the **Endfield** and **Photography** glossaries respectively. Both Traditional options use Chrome’s Traditional Chinese model. Chatterpreter applies separate glossary terms, chat reactions and wording adjustments for each region. Longer translations may share the same wording. Simplified Chinese uses a separate model and neutral chat vocabulary.
+
+If you previously chose **繁體中文**, the extension keeps the Hong Kong reactions after updating.
 
 ## Add a game or hobby
 

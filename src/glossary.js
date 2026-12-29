@@ -48,7 +48,7 @@
   function createGlossary(target, topic) {
     const pack = packs.find(p => p.id === topic);
     const english = target === 'en';
-    const column = english ? 2 : 1;
+    const column = { 'zh-HK': 1, 'zh-TW': 2, 'zh-Hans': 3, en: 4 }[target];
     const split = compileTerms(pack?.terms ?? [], column);
     const reactionsForTopic = pack?.game ? reactions.common.concat(reactions.gaming) : reactions.common;
     const punctuation = text => english ? text : text.replace(/!/g, '！').replace(/\?/g, '？');
@@ -60,7 +60,7 @@
       }
       if (fragment && body === 'へ') return null;
       const face = body.match(/^(?:きた|キタ|来た)([━―ー]*\([^)]*∀[^)]*\)[━―ー]*)$/u);
-      if (face) return (english ? "It's here " : '嚟喇') + face[1] + punctuation(ending);
+      if (face) return reaction('きた') + (english ? ' ' : '') + face[1] + punctuation(ending);
       const found = reactionsForTopic.find(([pattern]) => pattern.test(body));
       return found ? found[column] + punctuation(ending) : null;
     }
@@ -88,7 +88,7 @@
     return (key, engine) => convert(key, async text => {
       const result = (await engine(text)).trim();
       if (!result) throw new Error('Empty translation');
-      return english ? result : reactions.regional.reduce((value, [pattern, local]) => value.replace(pattern, local), result);
+      return english ? result : reactions.regional.reduce((value, row) => value.replace(row[0], row[column]), result);
     });
   }
   globalThis.__chatTranslator.createGlossary = createGlossary;

@@ -13,8 +13,8 @@ body:
     id: terms
     attributes:
       label: Japanese terms and suggested translations
-      description: Include Traditional Chinese, English or both. One example per line is fine.
-      placeholder: "単焦点レンズ / 定焦鏡 / prime lens"
+      description: Indicate which wording is for Hong Kong, Taiwan, Simplified Chinese or English. You can suggest just one.
+      placeholder: "一眼レフ / 單反相機 / 單眼相機 / 单反相机 / SLR camera"
     validations:
       required: true
   - type: textarea

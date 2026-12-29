@@ -1,9 +1,19 @@
 // Shared by the extension popup and the isolated chat script.
 (() => {
+  function targetFor(saved) {
+    if (saved === 'zh-Hant') return 'zh-HK'; // v1.0.0 used Cantonese reactions.
+    if (['en', 'zh-HK', 'zh-TW', 'zh-Hans'].includes(saved)) return saved;
+    const locale = new Intl.Locale(navigator.language);
+    if (locale.language !== 'zh') return 'en';
+    if (locale.script === 'Hans' || (!locale.script && ['CN', 'SG', 'MY'].includes(locale.region))) {
+      return 'zh-Hans';
+    }
+    return locale.region === 'TW' ? 'zh-TW' : 'zh-HK';
+  }
+
   const normalize = value => ({
     enabled: value?.enabled === true,
-    target: ['en', 'zh-Hant'].includes(value?.target)
-      ? value.target : navigator.language.startsWith('zh') ? 'zh-Hant' : 'en',
+    target: targetFor(value?.target),
     topic: globalThis.__chatTranslator.packs.find(pack => pack.id === value?.topic)?.id ?? 'general',
   });
 

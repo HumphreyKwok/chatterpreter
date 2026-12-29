@@ -32,7 +32,7 @@
     } catch { /* Tabs without a YouTube chat have no receiver. */ }
     if (request !== revision) return;
     if (typeof reply === 'string' && reply) show(reply, reply.startsWith('On'));
-    else show('Ready for a YouTube live chat or replay');
+    else show('No chat detected. If chat is open, refresh YouTube.');
     timer = setTimeout(refresh, 1000);
   }
 

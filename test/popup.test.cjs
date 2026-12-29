@@ -46,7 +46,7 @@ function chat({ saved, legacy = {}, language = 'en-US' } = {}) {
 test('a new chat starts off and accepts language and glossary changes from the popup', async () => {
   const { updates, local, document } = chat({ language: 'zh-HK' });
   await tick();
-  assert.deepEqual(updates, [{ enabled: false, target: 'zh-Hant', topic: 'general' }]);
+  assert.deepEqual(updates, [{ enabled: false, target: 'zh-HK', topic: 'general' }]);
   const next = { enabled: true, target: 'en', topic: 'photography' };
   local.change({ settings: { newValue: next } });
   assert.deepEqual(updates.at(-1), next);
@@ -59,8 +59,8 @@ test('a new chat starts off and accepts language and glossary changes from the p
 test('only known fields migrate from previous builds and existing extension preferences win', async () => {
   const legacy = { 'chat-translator-enabled': 'yes' };
   const old = chat({ legacy });
-  const settings = { enabled: true, target: 'zh-Hant', topic: 'endfield' };
-  const recent = chat({ legacy: { 'chat-in-time-settings': JSON.stringify({ ...settings, extra: 'private' }) } });
+  const settings = { enabled: true, target: 'zh-HK', topic: 'endfield' };
+  const recent = chat({ legacy: { 'chat-in-time-settings': JSON.stringify({ ...settings, target: 'zh-Hant', extra: 'private' }) } });
   const saved = { enabled: false, target: 'en', topic: 'general' };
   const existing = chat({ saved, legacy });
   const invalid = chat({ legacy: { 'chat-in-time-settings': '{' } });
@@ -72,6 +72,30 @@ test('only known fields migrate from previous builds and existing extension pref
   assert.deepEqual(existing.writes, []);
   assert.deepEqual(existing.updates, [saved]);
   assert.deepEqual(invalid.updates, [saved]);
+});
+
+test('the menu and locale defaults distinguish the three Chinese options and preserve a saved choice', async () => {
+  const html = read(manifest.action.default_popup);
+  for (const [target, label] of [
+    ['zh-HK', '繁體中文（香港）'], ['zh-TW', '繁體中文（台灣）'], ['zh-Hans', '簡體中文'], ['en', 'English'],
+  ]) {
+    assert.ok(html.includes('value="' + target + '"') && html.includes('>' + label + '</option>'));
+    const saved = { enabled: true, target, topic: 'photography' };
+    const { updates } = chat({ language: 'zh-CN', saved });
+    await tick();
+    assert.deepEqual(updates.at(-1), saved);
+  }
+  for (const [language, expected] of [
+    ['zh-Hant-TW', 'zh-TW'], ['zh-TW', 'zh-TW'], ['zh-MO', 'zh-HK'], ['zh-Hant', 'zh-HK'],
+    ['zh-Hans', 'zh-Hans'], ['zh-CN', 'zh-Hans'], ['zh-SG', 'zh-Hans'], ['ja', 'en'],
+  ]) {
+    const { updates } = chat({ language });
+    await tick();
+    assert.equal(updates.at(-1).target, expected);
+  }
+  const v1 = chat({ language: 'zh-TW', saved: { enabled: true, target: 'zh-Hant', topic: 'endfield' } });
+  await tick();
+  assert.deepEqual(v1.updates.at(-1), { enabled: true, target: 'zh-HK', topic: 'endfield' });
 });
 
 test('page events cannot write preferences and status stays in the extension', async () => {

@@ -9,7 +9,7 @@
       const saved = JSON.parse(localStorage.getItem('chat-in-time-settings') || 'null');
       if (saved && typeof saved === 'object') return saved;
       if (localStorage.getItem('chat-translator-enabled') === 'yes') {
-        return { enabled: true, target: 'zh-Hant', topic: 'endfield' };
+        return { enabled: true, target: 'zh-HK', topic: 'endfield' };
       }
     } catch { /* Site storage may be blocked or contain invalid JSON. */ }
     return null;

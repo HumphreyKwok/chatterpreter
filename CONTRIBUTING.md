@@ -14,15 +14,17 @@ Know what people call a character, move or piece of equipment in your community?
   "name": "Astronomy",
   "game": false,
   "terms": [
-    ["天体望遠鏡|望遠鏡", "望遠鏡", "telescope"],
-    ["流星群", "流星雨", "meteor shower"]
+    ["天体望遠鏡|望遠鏡", "望遠鏡", "望遠鏡", "望远镜", "telescope"],
+    ["流星群", "流星雨", "流星雨", "流星雨", "meteor shower"]
   ]
 }
 ```
 
-Each row contains the Japanese spelling, Traditional Chinese and English, in that order. Separate Japanese aliases with `|`. Use `null` for a missing translation in one language. Each spelling can occur only once per pack. The display name must be unique and at most 24 characters long. Set `game` to `true` to include gaming reactions such as gacha slang.
+Each row contains **Japanese, Traditional Chinese (Hong Kong), Traditional Chinese (Taiwan), Simplified Chinese and English**, in that order. Separate Japanese aliases with `|`. Use `null` for a missing translation. Legacy three-column rows still supply both Traditional options and English. Chrome handles missing Simplified translations.
 
-Choose a precise term over a short ambiguous nickname. For Traditional Chinese, prefer Hong Kong or Taiwanese usage. Cantonese works well for chat reactions. Avoid mainland internet slang. Use your own examples and cite public references for specialised names. Do not submit private chat logs or copied artwork.
+Each spelling can occur only once per pack. The display name must be unique and at most 24 characters long. Set `game` to `true` to include gaming reactions such as gacha slang.
+
+Choose a precise term over a short ambiguous nickname. Keep Hong Kong and Taiwan vocabulary distinct where they differ. Use Cantonese reactions for Hong Kong, Taiwanese expressions for Taiwan and neutral wording for Simplified Chinese. Avoid mainland internet slang. Use your own examples and cite public references for specialised names. Do not submit private chat logs or copied artwork.
 
 ## Check the change
 
@@ -34,7 +36,7 @@ node scripts/packs.mjs --check
 node --test
 ```
 
-The first command builds the translation data and menu list. Include the JSON and the two generated files, `src/packs.js` and `src/topics.js`, in your pull request. Tests exercise every spelling in both languages where a translation is provided.
+The first command builds the translation data and menu list. Include the JSON and the two generated files, `src/packs.js` and `src/topics.js`, in your pull request. Tests exercise every spelling for each supplied translation.
 
 Load the repository as an unpacked extension, refresh YouTube, and choose your glossary from the toolbar. Check a standalone term and a sentence containing it. Switch the glossary back to **General** and verify that the special term stops applying. Mention what you tested in your pull request.
 

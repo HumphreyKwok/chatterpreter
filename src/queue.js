@@ -25,7 +25,7 @@
     const cache = new Map(); // key -> translation
     const waiting = new Map(); // key -> { key, order, viewers }
     let translate = null;
-    let busy = false;
+    let activePump = null;
     let lastOrder = 0;
     let failures = 0;
     let engineMs = [];
@@ -89,12 +89,17 @@
     };
 
     const pump = async () => {
-      if (busy) return;
-      busy = true;
+      if (activePump) return;
+      const token = Symbol();
+      activePump = token;
       try {
-        for (let job = nextJob(); translate && job; job = nextJob()) await run(job);
+        while (activePump === token && translate) {
+          const job = nextJob();
+          if (!job) break;
+          await run(job);
+        }
       } finally {
-        busy = false;
+        if (activePump === token) activePump = null;
       }
     };
 
@@ -105,6 +110,8 @@
     };
 
     const stop = () => {
+      // A new language must not wait for the previous translator's last promise to settle.
+      activePump = null;
       translate = null;
       waiting.clear();
       cache.clear(); // A restart may select a different language or glossary.
