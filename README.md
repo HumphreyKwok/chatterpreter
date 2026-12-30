@@ -13,9 +13,9 @@ Chatterpreter 是一個免費的 Chrome 擴充功能，會直接在 YouTube 直�
 
 **翻譯全程在你的電腦上完成。** Chatterpreter 不會上傳留言、譯文或設定，也不需要帳號或 API 金鑰。[隱私權聲明](PRIVACY.md)
 
-[互動示範](https://chatterpreter.vercel.app/#demo) · [下載最新版 ZIP](https://github.com/HumphreyKwok/chatterpreter/releases/latest/download/chatterpreter.zip) · [安裝說明](#install-in-chrome) · [新增內梗翻譯](CONTRIBUTING.md) · [回報問題](https://github.com/HumphreyKwok/chatterpreter/issues/new?template=bug.yml)
+[互動示範](https://chatterpreter.hinzik.dev/#demo) · [下載最新版 ZIP](https://github.com/HumphreyKwok/chatterpreter/releases/latest/download/chatterpreter.zip) · [安裝說明](#install-in-chrome) · [新增內梗翻譯](CONTRIBUTING.md) · [回報問題](https://github.com/HumphreyKwok/chatterpreter/issues/new?template=bug.yml)
 
-<img src="media/chat-zh-TW.gif" width="672" alt="模擬《終末地》聊天室。黃線掃過留言時，「管理人さん！」變成「管理員！」，「引くしかない」變成「非抽不可」。">
+<img src="media/chat-zh-TW.gif" width="672" alt="模擬《終末地》聊天室。日文留言向上捲動，越過黃線時，「管理人さん！」變成「管理員！」，「引くしかない」變成「非抽不可」。">
 
 黃線只用來示範同一則留言翻譯前後的差別。實際使用時，譯文會直接取代原文，直播的聲音和字幕都不會變。
 

@@ -13,9 +13,9 @@ I play *Arknights: Endfield* with Japanese voices. To hear the same cast during 
 
 **Translation runs on your computer.** Chatterpreter doesn’t upload chat messages, translations or settings. You don’t need an account or an API key. [Privacy notice](PRIVACY.md#english)
 
-[Interactive demo](https://chatterpreter.vercel.app/?lang=en#demo) · [Download the latest ZIP](https://github.com/HumphreyKwok/chatterpreter/releases/latest/download/chatterpreter.zip) · [Install in Chrome](#install-in-chrome) · [Add a translation](CONTRIBUTING.md#english) · [Report a bug](https://github.com/HumphreyKwok/chatterpreter/issues/new?template=bug.yml)
+[Interactive demo](https://chatterpreter.hinzik.dev/?lang=en#demo) · [Download the latest ZIP](https://github.com/HumphreyKwok/chatterpreter/releases/latest/download/chatterpreter.zip) · [Install in Chrome](#install-in-chrome) · [Add a translation](CONTRIBUTING.md#english) · [Report a bug](https://github.com/HumphreyKwok/chatterpreter/issues/new?template=bug.yml)
 
-<img src="media/chat-en.gif" width="672" alt="Simulated Endfield chat. As the yellow line passes, 管理人さん！ becomes Endministrator! and 引くしかない becomes Gotta pull.">
+<img src="media/chat-en.gif" width="672" alt="Simulated Endfield chat. As messages scroll up past the yellow line, 管理人さん！ becomes Endministrator! and 引くしかない becomes Gotta pull.">
 
 The yellow line is only in this demo so you can compare each message with its translation. On YouTube, the translation replaces the message in place. Audio and captions stay the same.
 
