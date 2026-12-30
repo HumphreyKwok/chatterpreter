@@ -1,3 +1,33 @@
+# Chatterpreter 隱私權聲明
+
+**繁體中文** · [English](#english)
+
+Chatterpreter 在你的電腦上翻譯 YouTube 直播和回放聊天室裡的日文留言。擴充功能只會在網址符合 `https://www.youtube.com/live_chat*` 的聊天室框架中執行翻譯。
+
+## 聊天室資料
+
+開啟翻譯後，Chatterpreter 會讀取畫面上的文字留言，以及 YouTube 已下載的聊天室回應副本，使用內建詞彙表和 Chrome 的本機翻譯功能處理。Chrome 可能會連線到自己的伺服器下載語言套件。
+
+Chatterpreter 不會上傳留言、譯文或設定，不會把聊天記錄寫入硬碟，也沒有翻譯伺服器、使用分析或廣告。聊天室開啟期間，最近的譯文會暫存在記憶體。關閉翻譯時，擴充功能會清空待處理的留言和快取，並還原原文。
+
+翻譯程式在 YouTube 網頁內執行。聊天室網頁可以讀取套用的設定、狀態事件及畫面上的譯文。YouTube 如何處理資料，適用其自身的隱私權政策。
+
+## 設定與權限
+
+- `storage` 將翻譯開關、目標語言和詞彙表儲存在本機的 Chrome 使用者設定檔。若尚未儲存，可能會從 YouTube 網站的本機儲存空間匯入舊版設定。Chatterpreter 不會將這些設定同步到其他帳號。
+- `offscreen` 讓擴充功能透過本機的背景文件讀取裝置的深淺色模式，以調整工具列圖示。聊天室框架也會回報頁面使用的色彩模式。
+- 開啟工具列選單時，選單會向目前分頁的聊天室程式查詢翻譯狀態和耗時。它不會要求讀取瀏覽記錄、分頁標題或網址。
+
+## 移除資料及聯絡方式
+
+解除安裝 Chatterpreter 會移除擴充功能在本機儲存的設定。舊版曾儲存在 YouTube 網站的設定，可能要清除該網站的資料才會移除。
+
+如有疑問，請[在 GitHub 提出問題](https://github.com/HumphreyKwok/chatterpreter/issues)。Issue 會公開顯示，請勿附上私人訊息、使用者名稱、帳號或個人資料。
+
+---
+
+<a name="english"></a>
+
 # Chatterpreter privacy notice
 
 Chatterpreter translates Japanese messages in YouTube live chats and chat replays. It runs in frames whose URLs match `https://www.youtube.com/live_chat*`.

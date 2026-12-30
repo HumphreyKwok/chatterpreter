@@ -1,70 +1,79 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="media/banner-dark.png">
-  <img src="media/banner-light.png" width="100%" alt="Chatterpreter — Live chat translator">
+  <img src="media/banner-light.png" width="100%" alt="Chatterpreter — YouTube 日文聊天室即時翻譯">
 </picture>
 
-**Chatterpreter** translates Japanese YouTube live chat and replays into **English**, **繁體中文（香港）**, **繁體中文（台灣）** or **簡體中文**. Translation runs on your device without an account or API key.
+**繁體中文** · [English](README.en.md)
 
-[Download the latest ZIP](https://github.com/HumphreyKwok/chatterpreter/releases/latest/download/chatterpreter.zip) · [Request a glossary](https://github.com/HumphreyKwok/chatterpreter/issues/new?template=glossary.yml) · [Report a bug](https://github.com/HumphreyKwok/chatterpreter/issues/new?template=bug.yml)
+# YouTube 日文聊天室即時翻譯
 
-## Install in Chrome
+Chatterpreter 是一個免費的 Chrome 擴充功能，會直接在 YouTube 直播和回放的聊天室裡，把日文留言翻成中文或英文。把滑鼠移到譯文上就能看原文。
 
-Use desktop Chrome 138 or newer with the [built-in translator](https://developer.chrome.com/docs/ai/translator-api) available.
+作為《明日方舟：終末地》的日配玩家，想在新版本前瞻聽到熟悉的聲音，就只能看日文直播。我寫 Chatterpreter，是因為我也想看懂日本玩家在聊什麼。
 
-1. Download **chatterpreter.zip** from [Releases](https://github.com/HumphreyKwok/chatterpreter/releases/latest), unzip it and keep the extracted folder somewhere permanent.
-2. Open `chrome://extensions`, enable **Developer mode** and click **Load unpacked**. Choose the folder that directly contains `manifest.json`. On macOS you can press **⌘⇧G** in the picker to enter the folder path.
-3. Pin **Chatterpreter** from Chrome’s Extensions menu. Refresh any YouTube tabs that were already open.
+**翻譯全程在你的電腦上完成。** Chatterpreter 不會上傳留言、譯文或設定，也不需要帳號或 API 金鑰。[隱私權聲明](PRIVACY.md)
 
-To update an unpacked install, replace the files in the same folder, click **Reload** on the extension card and refresh YouTube. Disable any previous copy to avoid translating twice.
+[互動示範](https://chatterpreter.vercel.app/#demo) · [下載最新版 ZIP](https://github.com/HumphreyKwok/chatterpreter/releases/latest/download/chatterpreter.zip) · [安裝說明](#install-in-chrome) · [新增內梗翻譯](CONTRIBUTING.md) · [回報問題](https://github.com/HumphreyKwok/chatterpreter/issues/new?template=bug.yml)
 
-## Translate chat
+<img src="media/chat-zh-TW.gif" width="672" alt="模擬《終末地》聊天室。黃線掃過留言時，「管理人さん！」變成「管理員！」，「引くしかない」變成「非抽不可」。">
+
+黃線只用來示範同一則留言翻譯前後的差別。實際使用時，譯文會直接取代原文，直播的聲音和字幕都不會變。
+
+<a name="install-in-chrome"></a>
+
+## 在 Chrome 安裝
+
+需要電腦版 Chrome 138 或以上版本，並能使用 [Chrome 內建翻譯功能](https://developer.chrome.com/docs/ai/translator-api)。[Installation instructions in English](README.en.md#install-in-chrome)
+
+1. [下載 `chatterpreter.zip`](https://github.com/HumphreyKwok/chatterpreter/releases/latest/download/chatterpreter.zip) 並解壓縮。把解壓縮後的資料夾放在固定位置，安裝後也要保留。
+2. 在 Chrome 的網址列輸入 `chrome://extensions`，開啟右上角的「開發人員模式」。
+3. 按「載入未封裝項目」（**Load unpacked**），選擇直接包含 `manifest.json` 的資料夾。macOS 可以按 **⌘⇧G** 輸入路徑。
+4. 從 Chrome 的擴充功能選單將 Chatterpreter 釘選到工具列，重新整理已開啟的 YouTube 分頁。
+
+更新時，將新版檔案放回同一個資料夾，在擴充功能頁面按 Chatterpreter 的重新載入按鈕，再重新整理 YouTube。如果裝過另一份，請先停用舊的，以免重複翻譯。
+
+<a name="translate-chat"></a>
+
+## 使用方式
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="media/popup-dark.png">
-  <img src="media/popup-light.png" width="310" alt="Chatterpreter with Hong Kong Traditional Chinese and the Endfield glossary selected">
+  <img src="media/popup-light.png" width="310" alt="Chrome 工具列選單，已選擇繁體中文（香港）和 Endfield 詞彙表">
 </picture>
 
-Click the mask in the Chrome toolbar. Choose a language and glossary, then turn on **Translate Japanese chat**. Use **General** for everyday chat, **Endfield** for game terms or **Photography** for camera vocabulary. These choices apply to all open and future YouTube chats in this Chrome profile.
+1. 點工具列上的面具圖示，在 **Translate to** 選擇繁體中文（台灣）、繁體中文（香港）、簡體中文或英文。
+2. 看《終末地》直播時，在 **Glossary** 選 **Endfield**。一般直播可以選 **General**。
+3. 開啟 **Translate Japanese chat**。首次使用時，如果聊天室出現 **Download language pack**，按一下讓 Chrome 下載語言套件。下載進度會顯示在工具列選單。
 
-The first time you use a language, Chrome may need to download a language pack. If prompted, click **Download language pack** in the chat. The menu shows progress and timing for the active tab.
+同一個 Chrome 使用者設定檔裡，已開啟和之後開啟的 YouTube 聊天室都會套用這些設定。翻譯完成前會先顯示日文，關閉翻譯後會還原所有留言。YouTube 的表情圖片會顯示在留言末尾。
 
-Messages stay in Japanese until their translations are ready. Hover over a translation to read the original. YouTube emoji images appear at the end of the line. Turn the switch off to restore the original messages.
+## 《終末地》詞彙表與內梗
 
-### One chat, four ways to read it
+Chatterpreter 專為《終末地》設計。玩家說「天井」是在聊抽卡的保底，叫「チェンちゃん」則是在說陳千語。這些譯法都收錄在 [Endfield 詞彙表](packs/endfield.json) 裡。
 
-| Japanese | 繁體中文（香港） | 繁體中文（台灣） | 簡體中文 | English |
-|---|---|---|---|---|
-| まじかよ！？ | 真係㗎！？ | 真的假的！？ | 真的吗！？ | Seriously!? |
-| ありがとう | 多謝晒 | 謝謝啦 | 谢谢 | Thanks |
-| やばい | 好誇張 | 太扯了 | 太夸张了 | No way |
+| 日文原文 | 繁體中文（台灣） | 繁體中文（香港） | 簡體中文 | English |
+| --- | --- | --- | --- | --- |
 | 管理人さん！ | 管理員！ | 管理員！ | 管理员！ | Endministrator! |
-| 一眼レフ | 單反相機 | 單眼相機 | 单反相机 | SLR camera |
+| チェンちゃん！ | 陳千語！ | 陳千語！ | 陈千语！ | Chen Qianyu! |
+| 引くしかない | 非抽不可 | 唔抽唔得 | 非抽不可 | Gotta pull |
+| 天井！？ | 保底！？ | 保底！？ | 保底！？ | pity!? |
+| まじかよ！？ | 真的假的！？ | 真係㗎！？ | 真的吗！？ | Seriously!? |
 
-The last two examples use the **Endfield** and **Photography** glossaries respectively. Both Traditional options use Chrome’s Traditional Chinese model. Chatterpreter applies separate glossary terms, chat reactions and wording adjustments for each region. Longer translations may share the same wording. Simplified Chinese uses a separate model and neutral chat vocabulary.
+台灣和香港選項共用 Chrome 的繁體中文模型，分別套用當地的用語和常見回應。較長的句子可能會得到相同譯文。簡體中文使用獨立模型。舊版選擇「繁體中文」的使用者，更新後會保留香港用語。
 
-If you previously chose **繁體中文**, the extension keeps the Hong Kong reactions after updating.
+你可以[在 GitHub 建議譯法](https://github.com/HumphreyKwok/chatterpreter/issues/new?template=glossary.yml)，寫下日文原文、你們平常怎麼說，以及什麼時候會用到。想自行新增內梗翻譯，或替其他遊戲建立詞彙表，請看[編輯指南](CONTRIBUTING.md)。
 
-## Add a game or hobby
+## 翻譯速度與限制
 
-[Open an issue](https://github.com/HumphreyKwok/chatterpreter/issues/new/choose) with Japanese terms and the wording your community uses. To contribute a pack yourself, follow the [glossary guide](CONTRIBUTING.md). You can add one with a single JSON file and regenerate the menus. No extension coding is needed.
+- 開啟翻譯時會先處理最近 25 則留言。畫面上的留言優先，相同內容可以共用譯文。回放時，Chatterpreter 會利用 YouTube 已經下載的留言預先翻譯，不會額外向 YouTube 索取留言。
+- 工具列顯示最近的等待時間中位數。**On time** 表示從留言出現到顯示譯文的等待時間中位數低於 1 毫秒。聊天室很活躍或跳轉回放進度時，翻譯可能暫時跟不上。
+- 只翻譯文字留言。較長的句子由 Chrome 處理，人名和笑話有時會翻錯。中日文有共用的漢字，部分中文留言也可能被判定為日文。YouTube 更改聊天室版面也可能影響功能。
 
-## Privacy and permissions
+## 權限與開發
 
-Chat text stays on your device. Chatterpreter runs in YouTube live chat and replay frames. It uses `storage` for your three preferences and `offscreen` to follow the device colour scheme. Read the [privacy notice](PRIVACY.md).
+擴充功能只在 YouTube 直播和回放的聊天室框架內處理留言。`storage` 用來儲存翻譯開關、語言及詞彙表，`offscreen` 用來讓工具列圖示配合裝置的深淺色模式。Chrome 自訂主題可能讓顯示的顏色有所不同。
 
-The toolbar mask turns white in dark mode and black in light mode. If Chrome overrides your device preference, the colour may follow the device until you open a chat. Custom themes can differ from the reported colour scheme.
-
-## Speed and limitations
-
-YouTube downloads some replay messages ahead of playback. The extension reads a copy of those responses and pre-translates messages without making additional chat requests. Messages already on screen take priority. Repeated text shares a translation. The last 25 messages are considered when translation starts.
-
-The toolbar menu shows recent median timings. **On time** means the median wait after a message appeared was below one millisecond. A fast live chat or a jump through the replay can cause a temporary backlog.
-
-Only typed chat is translated. Chrome handles longer sentences, so wording can vary by region, and some names, jokes and grammar will be wrong. Japanese and Chinese share many characters, so some Chinese messages can also be picked up. The extension depends on YouTube’s current chat layout.
-
-## Development
-
-Load this repository directly as an unpacked extension. For local checks use Node.js 22 or newer. No npm install is needed.
+開發時可以直接載入這個儲存庫。使用 Node.js 22 或以上版本，不需要安裝 npm 套件。
 
 ```sh
 node scripts/packs.mjs --check
@@ -72,8 +81,8 @@ node --test
 node scripts/package.mjs
 ```
 
-The last command uses the system `zip` utility to build `dist/chatterpreter.zip`. To rebuild the PNGs from the SVG, use `node scripts/icons.mjs` with `rsvg-convert` installed.
+最後一行使用系統的 `zip` 產生 `dist/chatterpreter.zip`。如需從 SVG 重新產生圖示，安裝 `rsvg-convert` 後執行 `node scripts/icons.mjs`。
 
-## Licence and artwork
+## 授權與圖像
 
-The software is available under the [MIT licence](LICENSE). The mask is unofficial *Arknights: Endfield* fan art and is excluded from the software licence. See the [artwork notice](ARTWORK.md). Chatterpreter is an independent project with no affiliation with YouTube, Google, GRYPHLINE or Hypergryph.
+程式碼採用 [MIT 授權](LICENSE)。面具是《明日方舟：終末地》的非官方同人創作，授權範圍不包含該圖像。詳見[圖像使用說明](ARTWORK.md)。本專案與 YouTube、Google、GRYPHLINE 及 Hypergryph 並無隸屬關係。

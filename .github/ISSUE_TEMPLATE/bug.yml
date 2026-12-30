@@ -1,32 +1,40 @@
-name: Report a bug
-description: Tell us what happened in the menu, live chat or a replay.
+name: 回報問題 / Report a bug
+description: 安裝、工具列選單、直播或回放的問題 / Installation, toolbar, live chat or replay issues.
 title: "[Bug] "
 body:
+  - type: markdown
+    attributes:
+      value: |
+        請用繁體中文或英文填寫。Issue 會公開顯示，請移除使用者名稱、私人連結及個人資料。
+
+        Please write in Traditional Chinese or English. Issues are public. Omit usernames, private links and personal details.
   - type: input
     id: environment
     attributes:
-      label: Chrome version, operating system and Chatterpreter version
+      label: 系統與版本 / System and versions
+      description: 作業系統、Chrome 和 Chatterpreter 版本 / Operating system, Chrome version and Chatterpreter version.
     validations:
       required: true
   - type: dropdown
     id: surface
     attributes:
-      label: Where did this happen?
+      label: 問題發生在哪裡？ / Where did this happen?
       options:
-        - Live chat
-        - Chat replay
-        - Toolbar menu
-        - Installation or update
+        - 直播聊天室 / Live chat
+        - 聊天室回放 / Chat replay
+        - 工具列選單 / Toolbar menu
+        - 安裝或更新 / Installation or update
     validations:
       required: true
   - type: input
     id: preferences
     attributes:
-      label: Target language and glossary
+      label: 目標語言與詞彙表 / Target language and glossary
+      placeholder: 繁體中文（台灣） / Endfield
   - type: textarea
     id: steps
     attributes:
-      label: How can we reproduce it?
-      description: Include expected and actual results. Omit usernames, private links and personal details.
+      label: 如何重現問題？ / How can we reproduce it?
+      description: 請說明操作步驟、預期結果和實際結果。 / Include the steps, what you expected and what happened.
     validations:
       required: true
