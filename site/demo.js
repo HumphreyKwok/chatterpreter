@@ -242,6 +242,16 @@ function messageLanguage(index, offset, split, count, target) {
   setPaused(paused);
   for (const control of room.querySelectorAll('[hidden]')) control.hidden = false;
 
+  // Keep native #demo focus and history. Scroll only enough to reveal the controls.
+  function alignDemoLink() {
+    const { height, bottom } = room.getBoundingClientRect();
+    const fitsAtTop = bottom + window.scrollY <= window.innerHeight;
+    room.style.scrollMarginTop = fitsAtTop ? '100vh' : Math.max(0, window.innerHeight - height - 16) + 'px';
+  }
+  alignDemoLink();
+  new ResizeObserver(alignDemoLink).observe(document.querySelector('.opening'));
+  window.addEventListener('resize', alignDemoLink);
+
   // Compare the same expression across regions without interrupting playback.
   const panel = document.querySelector('.examples');
   const stepper = panel.querySelector('.stepper');
