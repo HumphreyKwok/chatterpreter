@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="popup.css">
   <script defer src="settings.js"></script>
   <script defer src="topics.js"></script>
+  <script defer src="pack-format.js"></script>
+  <script defer src="catalogue.js"></script>
   <script defer src="popup.js"></script>
 </head>
 <body>
@@ -41,6 +43,11 @@
         </select>
       </label>
     </fieldset>
+    <div class="community">
+      <button type="button" id="check" disabled>Refresh glossaries</button>
+      <span id="update" role="status"></span>
+      <p>GitHub sees your IP address and which glossary you download. Chat stays on this device.</p>
+    </div>
   </main>
   <footer><span id="status" role="status">Loading settings…</span></footer>
 </body>

@@ -11,9 +11,9 @@ Chatterpreter 是一個免費的 Chrome 擴充功能，會直接在 YouTube 直�
 
 作為《明日方舟：終末地》的日配玩家，想在新版本前瞻聽到熟悉的聲音，就只能看日文直播。我寫 Chatterpreter，是因為我也想看懂日本玩家在聊什麼。
 
-**翻譯全程在你的電腦上完成。** Chatterpreter 不會上傳留言、譯文或設定，也不需要帳號或 API 金鑰。[隱私權聲明](PRIVACY.md)
+**翻譯全程在你的電腦上完成。** Chatterpreter 不會上傳留言或譯文，也不需要帳號或 API 金鑰。[隱私權聲明](PRIVACY.md)
 
-[互動示範](https://chatterpreter.hinzik.dev/#demo) · [下載最新版 ZIP](https://github.com/HumphreyKwok/chatterpreter/releases/latest/download/chatterpreter.zip) · [安裝說明](#install-in-chrome) · [新增內梗翻譯](CONTRIBUTING.md) · [回報問題](https://github.com/HumphreyKwok/chatterpreter/issues/new?template=bug.yml)
+[互動示範](https://chatterpreter.hinzik.dev/#demo) · [下載最新版 ZIP](https://github.com/HumphreyKwok/chatterpreter/releases/latest/download/chatterpreter.zip) · [安裝說明](#install-in-chrome) · [貢獻社群詞彙表](CONTRIBUTING.md) · [回報問題](https://github.com/HumphreyKwok/chatterpreter/issues/new?template=bug.yml)
 
 <img src="media/chat-zh-TW.gif" width="672" alt="模擬《終末地》聊天室。日文留言向上捲動，越過黃線時，「管理人さん！」變成「管理員！」，「引くしかない」變成「非抽不可」。">
 
@@ -61,7 +61,11 @@ Chatterpreter 專為《終末地》設計。玩家說「天井」是在聊抽卡
 
 台灣和香港選項共用 Chrome 的繁體中文模型，分別套用當地的用語和常見回應。較長的句子可能會得到相同譯文。簡體中文使用獨立模型。舊版選擇「繁體中文」的使用者，更新後會保留香港用語。
 
-你可以[在 GitHub 建議譯法](https://github.com/HumphreyKwok/chatterpreter/issues/new?template=glossary.yml)，寫下日文原文、你們平常怎麼說，以及什麼時候會用到。想自行新增內梗翻譯，或替其他遊戲建立詞彙表，請看[編輯指南](CONTRIBUTING.md)。
+你可以[在 GitHub 建議譯法](https://github.com/HumphreyKwok/chatterpreter/issues/new?template=glossary.yml)，寫下日文原文、你們平常怎麼說，以及什麼時候會用到。
+
+想在 **Glossary** 選單加入你喜歡的實況主或遊戲嗎？[複製這段以 Sakura Miko 為例的提示詞](CONTRIBUTING.md#agent-zh-tw)，讓 AI 助手整理粉絲常用的內梗、製作試用版，等你確認後再投稿。也可以[自己編輯詞彙表](CONTRIBUTING.md#manual-zh-tw)。
+
+**從 1.0.2 版起**，開啟工具列選單時，擴充功能每天最多會自動向 GitHub 查詢一次詞彙表清單。也可以按 **Refresh glossaries** 手動更新。選取詞彙表才會下載，更新失敗時會沿用本機版本。Endfield 和 Photography 已內建。舊版使用者需要先更新一次擴充功能。
 
 ## 翻譯速度與限制
 
@@ -71,7 +75,7 @@ Chatterpreter 專為《終末地》設計。玩家說「天井」是在聊抽卡
 
 ## 權限與開發
 
-擴充功能只在 YouTube 直播和回放的聊天室框架內處理留言。`storage` 用來儲存翻譯開關、語言及詞彙表，`offscreen` 用來讓工具列圖示配合裝置的深淺色模式。Chrome 自訂主題可能讓顯示的顏色有所不同。
+擴充功能只在 YouTube 直播和回放的聊天室框架內處理留言。`storage` 用來儲存翻譯開關、語言及詞彙表，`offscreen` 用來讓工具列圖示配合裝置的深淺色模式。下載詞彙表時，GitHub 會收到你的 IP 位址和詞彙表檔名。Chrome 自訂主題可能讓顯示的顏色有所不同。
 
 開發時可以直接載入這個儲存庫。使用 Node.js 22 或以上版本，不需要安裝 npm 套件。
 

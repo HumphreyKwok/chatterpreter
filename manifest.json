@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Chatterpreter – Live Chat Translator for YouTube",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Translate Japanese live chat and replays into English, Traditional Chinese (Hong Kong or Taiwan) or Simplified Chinese locally.",
   "minimum_chrome_version": "138",
   "permissions": ["offscreen", "storage"],
@@ -24,6 +24,7 @@
       ],
       "js": [
         "src/messages.js",
+        "src/pack-format.js",
         "src/packs.js",
         "src/reactions.js",
         "src/glossary.js",

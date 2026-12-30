@@ -1,4 +1,4 @@
-// Page scripts cannot access extension storage. Only these preferences cross into the chat.
+// Only preferences and the active glossary cross into chat. The catalogue and cache stay private.
 (() => {
   const { normalize, load } = globalThis.__chatTranslator.settings;
   let current;
@@ -17,7 +17,9 @@
 
   function publish() {
     if (!current) return;
-    document.dispatchEvent(new CustomEvent('chatterpreter:settings', { detail: JSON.stringify(current) }));
+    const { pack, ...preferences } = current;
+    const detail = JSON.stringify(current.enabled ? current : preferences);
+    document.dispatchEvent(new CustomEvent('chatterpreter:settings', { detail }));
   }
 
   // Either script world can start first at document_start.

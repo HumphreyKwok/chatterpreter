@@ -10,6 +10,7 @@
   const engines = { en: 'en', 'zh-HK': 'zh-Hant', 'zh-TW': 'zh-Hant', 'zh-Hans': 'zh' };
 
   let settings;
+  let appliedDetail;
   let state = 'off';
   let note = 'Translation is off';
   let translator = null;
@@ -94,7 +95,7 @@
       }
       translator = created;
       state = 'on';
-      const convert = createGlossary(settings.target, settings.topic);
+      const convert = createGlossary(settings.target, settings.topic, settings.pack);
       queue.start(key => convert(key, text => created.translate(text)));
       view
         .currentMessages()
@@ -114,12 +115,17 @@
   };
 
   function applySettings({ detail }) {
-    if (typeof detail !== 'string' || detail.length > 150) return;
+    if (typeof detail !== 'string' || detail === appliedDetail || detail.length > 2 * 1024 * 1024) return;
     let next;
-    try { next = JSON.parse(detail); } catch { return; }
-    if (typeof next?.enabled !== 'boolean' || typeof next.target !== 'string' || !Object.hasOwn(engines, next.target) ||
-        !(next.topic === 'general' || packs.some(p => p.id === next.topic))) return;
-    if (settings?.enabled === next.enabled && settings.target === next.target && settings.topic === next.topic) return;
+    try {
+      next = JSON.parse(detail);
+      if (typeof next?.enabled !== 'boolean' || typeof next.target !== 'string' ||
+          !Object.hasOwn(engines, next.target) || typeof next.topic !== 'string') return;
+      if (next.pack) {
+        next.pack = globalThis.__chatTranslator.packFormat.validatePack(next.pack, next.topic + '.json');
+      } else if (next.enabled && next.topic !== 'general' && !packs.some(p => p.id === next.topic)) return;
+    } catch { return; }
+    appliedDetail = detail;
     if (settings?.enabled) turnOff('Translation is off');
     settings = next;
     if (settings.enabled) turnOn();

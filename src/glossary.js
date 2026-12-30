@@ -45,8 +45,8 @@
     return translated.replace(pattern, (_, i) => names[Number(i) - 1]);
   }
 
-  function createGlossary(target, topic) {
-    const pack = packs.find(p => p.id === topic);
+  function createGlossary(target, topic, selected) {
+    const pack = selected?.id === topic ? selected : packs.find(p => p.id === topic);
     const english = target === 'en';
     const column = { 'zh-HK': 1, 'zh-TW': 2, 'zh-Hans': 3, en: 4 }[target];
     const split = compileTerms(pack?.terms ?? [], column);

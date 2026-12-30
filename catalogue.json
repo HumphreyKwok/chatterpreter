@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "packs": [
+    {
+      "id": "endfield",
+      "name": "Endfield",
+      "sha256": "729b22a704677e7beac5fc765bb31f802dcadb8bba17c74ee1220ce3a1d52a38"
+    },
+    {
+      "id": "photography",
+      "name": "Photography",
+      "sha256": "51fcca68a2eb908eb4b7007f1cb243a17a9ba6b8d9c879cc50542d6d9e83751d"
+    }
+  ]
+}

@@ -6,11 +6,17 @@ Chatterpreter 在你的電腦上翻譯 YouTube 直播和回放聊天室裡的日
 
 ## 聊天室資料
 
-開啟翻譯後，Chatterpreter 會讀取畫面上的文字留言，以及 YouTube 已下載的聊天室回應副本，使用內建詞彙表和 Chrome 的本機翻譯功能處理。Chrome 可能會連線到自己的伺服器下載語言套件。
+開啟翻譯後，Chatterpreter 會讀取畫面上的文字留言，以及 YouTube 已下載的聊天室回應副本，使用本機詞彙表和 Chrome 的本機翻譯功能處理。Chrome 可能會連線到自己的伺服器下載語言套件。
 
-Chatterpreter 不會上傳留言、譯文或設定，不會把聊天記錄寫入硬碟，也沒有翻譯伺服器、使用分析或廣告。聊天室開啟期間，最近的譯文會暫存在記憶體。關閉翻譯時，擴充功能會清空待處理的留言和快取，並還原原文。
+Chatterpreter 不會上傳留言或譯文，不會把聊天記錄寫入硬碟，也沒有翻譯伺服器、使用分析或廣告。聊天室開啟期間，最近的譯文會暫存在記憶體。關閉翻譯時，擴充功能會清空待處理的留言和譯文快取，並還原原文。
 
-翻譯程式在 YouTube 網頁內執行。聊天室網頁可以讀取套用的設定、狀態事件及畫面上的譯文。YouTube 如何處理資料，適用其自身的隱私權政策。
+翻譯程式在 YouTube 網頁內執行。聊天室網頁可以讀取套用的設定、啟用中的詞彙表內容、狀態事件及畫面上的譯文。YouTube 如何處理資料，適用其自身的隱私權政策。
+
+## 社群詞彙表
+
+從 1.0.2 版起，開啟工具列選單時，擴充功能每 24 小時最多會自動向 GitHub 查詢一次公開詞彙表清單。按 **Refresh glossaries** 可手動查詢。選取的詞彙表尚未下載或有新版時，擴充功能會下載該份 JSON 檔。只開啟 YouTube 聊天室不會觸發查詢。
+
+GitHub（`raw.githubusercontent.com`）會收到你的 IP 位址和請求路徑，因此可得知你下載了哪份詞彙表。請求不會包含 Cookie、留言、譯文、影片網址、影片 ID 或翻譯語言。擴充功能會將清單、最近檢查時間和已下載的詞彙表儲存在本機，解除安裝時一併移除。
 
 ## 設定與權限
 
@@ -34,9 +40,15 @@ Chatterpreter translates Japanese messages in YouTube live chats and chat replay
 
 ## Chat messages
 
-When translation is enabled, Chatterpreter reads typed messages from the chat and copies of chat responses that YouTube already downloads. It uses bundled glossaries and Chrome’s on-device translator. Chrome may contact its own servers to download language packs.
+When translation is enabled, Chatterpreter reads typed messages from the chat and copies of chat responses that YouTube already downloads. It uses local glossaries and Chrome’s on-device translator. Chrome may contact its own servers to download language packs.
 
-Chatterpreter keeps recent translations in memory while a chat is active. Turning translation off clears the queue and cache and restores the original messages. The extension does not store chat history on disk, operate a translation server, send messages to a remote service or include analytics or advertising.
+Chatterpreter keeps recent translations in memory while a chat is active. Turning translation off clears the queue and translation cache and restores the original messages. The extension does not store chat history on disk, operate a translation server, send messages to a remote service or include analytics or advertising.
+
+## Community glossaries
+
+From version 1.0.2, opening the popup automatically checks the public GitHub catalogue at most once every 24 hours. **Refresh glossaries** checks on demand. The extension requests a glossary file only when the selected copy is missing or outdated. Opening a YouTube chat alone makes no glossary requests.
+
+GitHub (`raw.githubusercontent.com`) receives your IP address and the requested path, which identifies the glossary you download. Requests omit cookies, chat messages, translations, video URLs, video IDs and your translation language. The catalogue, last check time and downloaded JSON data are stored locally and removed with the extension.
 
 ## Preferences and permissions
 
@@ -44,7 +56,7 @@ Chatterpreter keeps recent translations in memory while a chat is active. Turnin
 - **offscreen** lets a local document detect the device colour scheme for the toolbar icon. The chat frame also reports a light or dark preference to the extension.
 - The popup asks the current tab’s chat script for translation status and timing while it is open. It does not request browsing history, tab titles or URLs.
 
-The translation code runs in YouTube’s page context. The chat page can observe the applied settings, status events and displayed translations. YouTube’s own data practices are separate.
+The translation code runs in YouTube’s page context. The chat page can observe the applied settings, active glossary contents, status events and displayed translations. YouTube’s own data practices are separate.
 
 ## Removing data and contacting the project
 

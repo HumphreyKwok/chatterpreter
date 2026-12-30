@@ -2,15 +2,17 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 for (const file of ['messages', 'packs', 'reactions', 'glossary', 'queue']) require('../src/' + file + '.js');
-const { packs, messages, createGlossary, createQueue } = globalThis.__chatTranslator;
+const { messages, createGlossary, createQueue } = globalThis.__chatTranslator;
 const translateMessage = createGlossary('zh-HK', 'endfield');
 const unexpected = (text) => assert.fail('Unexpected engine call for ' + text);
 const convert = (raw, translate = unexpected) => translateMessage(messages.toKey(raw), translate);
 
 test('every glossary spelling works without starting a translation job', async () => {
+  const { readPacks } = await import('../scripts/packs.mjs');
+  const { packs } = readPacks();
   for (const pack of packs) {
     for (const [target, column] of [['zh-HK', 1], ['zh-TW', 2], ['zh-Hans', 3], ['en', 4]]) {
-      const localize = createGlossary(target, pack.id);
+      const localize = createGlossary(target, pack.id, pack);
       for (const row of pack.terms) {
         if (!row[column]) continue;
         for (const spelling of row[0].split('|')) {

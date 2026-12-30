@@ -11,9 +11,9 @@ Chatterpreter is a free Chrome extension that translates Japanese messages into 
 
 I play *Arknights: Endfield* with Japanese voices. To hear the same cast during previews of the next update, I have to watch the Japanese stream. I wrote Chatterpreter so I could follow what the other players were saying in chat.
 
-**Translation runs on your computer.** Chatterpreter doesn’t upload chat messages, translations or settings. You don’t need an account or an API key. [Privacy notice](PRIVACY.md#english)
+**Translation runs on your computer.** Chatterpreter doesn’t upload chat messages or translations. You don’t need an account or an API key. [Privacy notice](PRIVACY.md#english)
 
-[Interactive demo](https://chatterpreter.hinzik.dev/?lang=en#demo) · [Download the latest ZIP](https://github.com/HumphreyKwok/chatterpreter/releases/latest/download/chatterpreter.zip) · [Install in Chrome](#install-in-chrome) · [Add a translation](CONTRIBUTING.md#english) · [Report a bug](https://github.com/HumphreyKwok/chatterpreter/issues/new?template=bug.yml)
+[Interactive demo](https://chatterpreter.hinzik.dev/?lang=en#demo) · [Download the latest ZIP](https://github.com/HumphreyKwok/chatterpreter/releases/latest/download/chatterpreter.zip) · [Install in Chrome](#install-in-chrome) · [Contribute a glossary](CONTRIBUTING.md#english) · [Report a bug](https://github.com/HumphreyKwok/chatterpreter/issues/new?template=bug.yml)
 
 <img src="media/chat-en.gif" width="672" alt="Simulated Endfield chat. As messages scroll up past the yellow line, 管理人さん！ becomes Endministrator! and 引くしかない becomes Gotta pull.">
 
@@ -56,11 +56,15 @@ I built Chatterpreter for *Endfield*. When players talk about pulls, 天井 mean
 
 Both Traditional options use Chrome’s Traditional Chinese model. Chatterpreter applies separate terms and chat reactions for each region. Longer translations may share the same wording. Simplified Chinese uses a separate model. If you previously chose **繁體中文**, the extension keeps the Hong Kong reactions after updating.
 
-[Suggest a translation on GitHub](https://github.com/HumphreyKwok/chatterpreter/issues/new?template=glossary.yml) with the Japanese phrase, what you’d call it and when you’d use it. To add an inside joke yourself or start a glossary for another game, follow the [editing guide](CONTRIBUTING.md#english).
+[Suggest a translation on GitHub](https://github.com/HumphreyKwok/chatterpreter/issues/new?template=glossary.yml) with the Japanese phrase, what you’d call it and when you’d use it.
+
+Want your favourite streamer or game to have its own entry in **Glossary**? [Copy the Sakura Miko prompt](CONTRIBUTING.md#agent-en). Your agent can research the community’s inside jokes, prepare a local preview and submit the glossary for review once you approve it. You can also [edit by hand](CONTRIBUTING.md#add-a-glossary).
+
+**From version 1.0.2**, opening the popup checks GitHub for new glossaries at most once a day. Click **Refresh glossaries** to check sooner. Choose a glossary to download it. The latest working copy stays on your device, so a failed update won’t interrupt translation. Endfield and Photography are bundled. Earlier versions need a one-time extension update.
 
 ## Privacy and permissions
 
-Chat text stays on your device. Chatterpreter runs in YouTube live chat and replay frames. It uses `storage` for your three preferences and `offscreen` to follow the device colour scheme. Read the [privacy notice](PRIVACY.md#english).
+Chat text stays on your device. Chatterpreter runs in YouTube live chat and replay frames. It uses `storage` for preferences and downloaded glossaries and `offscreen` to follow the device colour scheme. GitHub sees your IP address and the glossary file you request. Read the [privacy notice](PRIVACY.md#english).
 
 The toolbar mask turns white in dark mode and black in light mode. If Chrome overrides your device preference, the colour may follow the device until you open a chat. Custom themes can differ from the reported colour scheme.
 

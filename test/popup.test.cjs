@@ -56,6 +56,18 @@ test('a new chat starts off and accepts language and glossary changes from the p
   assert.deepEqual(updates.at(-1), updates[0]);
 });
 
+test('only the active download crosses into chat and page storage cannot supply one', async () => {
+  const pack = { id: 'sakura-miko', name: 'Sakura Miko', game: false, terms: [['みこち', null, null, null, 'Mikochi']] };
+  const saved = { enabled: true, target: 'en', topic: pack.id, pack };
+  const { updates, local } = chat({ saved: { ...saved, unrelated: 'unused' } });
+  const legacy = chat({ legacy: { 'chat-in-time-settings': JSON.stringify(saved) } });
+  await tick();
+  assert.deepEqual(updates[0], saved);
+  assert.deepEqual(legacy.updates[0], { enabled: true, target: 'en', topic: 'general' });
+  local.change({ settings: { newValue: { ...saved, enabled: false } } });
+  assert.equal(updates.at(-1).pack, undefined);
+});
+
 test('only known fields migrate from previous builds and existing extension preferences win', async () => {
   const legacy = { 'chat-translator-enabled': 'yes' };
   const old = chat({ legacy });
