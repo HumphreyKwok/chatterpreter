@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171717">
+  <title data-i18n="title">Chatterpreter — YouTube 日文聊天室即時翻譯</title>
+  <meta name="description" data-meta="description" content="Chatterpreter 是專為《明日方舟：終末地》設計的免費 Chrome 擴充功能，能在你的電腦上即時翻譯 YouTube 日文聊天室。你也可以透過 GitHub 自行新增內梗翻譯。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" data-meta="title" content="Chatterpreter — YouTube 日文聊天室即時翻譯">
+  <meta property="og:description" data-meta="description" content="Chatterpreter 是專為《明日方舟：終末地》設計的免費 Chrome 擴充功能，能在你的電腦上即時翻譯 YouTube 日文聊天室。你也可以透過 GitHub 自行新增內梗翻譯。">
+  <link rel="icon" href="mask.svg" type="image/svg+xml">
+  <link rel="preload" href="Saira-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="i18n.js" defer></script>
+  <script src="samples.js" defer></script>
+  <script src="demo.js" defer></script>
+  <script src="parallax.js" defer></script>
+</head>
+<body id="top">
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol viewBox="0 0 24 24" id="out"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol viewBox="0 0 24 24" id="down"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol>
+    <symbol viewBox="0 0 24 24" id="chevron"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol viewBox="0 0 24 24" id="language">
+      <path d="M2 5h13M8.5 2v3m4 0c-.9 5.7-4.3 9.5-10 12M5 8c1.4 3 3.1 5 6 6.6M12 22l5-13 5 13m-8.4-4h6.8"/>
+    </symbol>
+    <symbol viewBox="0 0 24 24" id="chat">
+      <path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-6 4v-4a2 2 0 0 1-1-2V5a2 2 0 0 1 2-2Z"/><path d="M7 9h10m-10 4h6"/>
+    </symbol>
+    <symbol viewBox="0 0 256 256" id="mask"><path stroke="none" fill="currentColor" d="M128 102 96 102 80 86 64 86 80 22 52 36 4 132 4 154 116 218 140 218 252 154 252 132 204 36 176 22 192 86 176 86 160 102Z"/></symbol>
+    <symbol viewBox="0 0 24 24" id="github"><path fill="currentColor" stroke="none" d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6V20c-3.3.7-4-1.4-4-1.4-.6-1.3-1.4-1.7-1.4-1.7-1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.9 2.9 1.4 3.5 1.1.1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.3a11.5 11.5 0 0 1 6 0c2.3-1.6 3.3-1.3 3.3-1.3.7 1.7.3 2.9.2 3.2.7.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.7c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></symbol>
+  </svg>
+  <div class="opening">
+    <header class="mast">
+      <div class="wrap">
+        <a class="brand" href="#top">
+          <svg aria-hidden="true"><use href="#mask"/></svg>
+          <img src="wordmark.svg" alt="Chatterpreter" width="222" height="18">
+        </a>
+        <nav data-label="navigation" aria-label="主選單">
+          <a href="#demo" data-i18n="tryDemo">翻譯示範</a>
+          <a href="#glossaries" data-i18n="glossaries">詞彙表</a>
+          <a href="#faq" data-i18n="faq">常見問題</a>
+          <div class="locales" role="group" data-label="pageLanguage" aria-label="網頁語言" hidden>
+            <button type="button" lang="zh-TW" aria-label="繁體中文" aria-pressed="true">繁中</button>
+            <button type="button" lang="zh-Hans" aria-label="简体中文" aria-pressed="false">简中</button>
+            <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+          </div>
+        </nav>
+        <a class="github" href="https://github.com/HumphreyKwok/chatterpreter" data-label="github" aria-label="在 GitHub 上查看 Chatterpreter">
+          <svg aria-hidden="true"><use href="#github"/></svg><span>GitHub</span>
+          <svg class="external" aria-hidden="true"><use href="#out"/></svg>
+        </a>
+      </div>
+    </header>
+    <section class="hero" aria-labelledby="headline">
+      <div class="depth" aria-hidden="true">
+        <div class="contours"></div>
+        <div class="ribbon"></div>
+        <div class="sights"></div>
+      </div>
+      <div class="wrap stage">
+        <div class="pitch">
+          <p class="eyeline">
+            <svg viewBox="0 0 30 21" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M15 0C1 0 0 .4 0 10.5S1 21 15 21s15-.4 15-10.5S29 0 15 0ZM12 6v9l8-4.5Z"/></svg>
+            <span data-i18n="eyeline">YouTube 直播與回放</span>
+          </p>
+          <h1 id="headline"><span data-i18n="headline">日文聊天室</span><br><span data-i18n="highlight">即時翻譯</span></h1>
+          <p class="lede" data-i18n="purpose">Chatterpreter 是一個 Chrome 擴充功能，會直接在聊天室裡把日文留言翻成中文或英文。把滑鼠移到譯文上就能看原文。</p>
+          <p class="lede" data-i18n="story">作為《明日方舟：終末地》的日配玩家，想在新版本前瞻聽到熟悉的聲音，就只能看日文直播。</p>
+          <p class="lede" data-i18n="focus">這個擴充功能專為《終末地》設計，你也可以透過 GitHub 自行新增內梗翻譯。</p>
+          <div class="actions">
+            <a class="button chrome" href="https://github.com/HumphreyKwok/chatterpreter#install-in-chrome" data-en-href="https://github.com/HumphreyKwok/chatterpreter/blob/main/README.en.md#install-in-chrome">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="none">
+                <circle cx="12" cy="12" r="4.25"/>
+                <path d="M2.1 5.4A11.85 11.85 0 0 1 22 5.9H12A6.1 6.1 0 0 0 6 11.2ZM1.25 7l5.5 9.1a6.1 6.1 0 0 0 7.45 1.6L10.6 23.8A11.9 11.9 0 0 1 1.25 7ZM12.5 23.85l4.8-8.6a6.1 6.1 0 0 0-1.15-7.7h6.9A11.9 11.9 0 0 1 12.5 23.85Z"/>
+              </g></svg>
+              <span data-i18n="install">Chrome 安裝說明</span>
+              <svg class="external" aria-hidden="true"><use href="#out"/></svg>
+            </a>
+            <a href="#glossaries" class="jump"><span data-i18n="community">社群詞彙表</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+          </div>
+          <p class="note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg><span data-i18n="local">翻譯全程在你的電腦上完成，Chatterpreter 不會上傳任何資料。</span>
+            <span data-i18n="desktop">需使用電腦版 Chrome。</span>
+          </p>
+        </div>
+
+        <section id="demo" class="room" data-label="room" aria-label="直播聊天室翻譯示範" tabindex="-1">
+          <div class="room-head">
+            <h2><span class="signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-i18n="chat">聊天室</span><span class="badge" data-i18n="demo">示範</span></h2>
+            <div class="pace" hidden>
+              <span class="rate" aria-hidden="true"><b></b><span data-i18n="unit"> 則</span><span data-i18n="perSecond">/秒</span></span>
+              <div class="picker">
+                <select id="speed" data-label="speed" data-tip="speed" aria-label="留言速度" title="留言速度">
+                  <option value="auto" data-i18n="auto">自動</option>
+                  <option value="peak" data-i18n="peak" selected>快速</option>
+                  <option value="slow" data-i18n="slow">慢速</option>
+                </select>
+                <svg aria-hidden="true"><use href="#chevron"/></svg>
+              </div>
+            </div>
+            <button type="button" id="playback" hidden aria-label="暫停聊天室" title="暫停聊天室">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="pause" d="M7 4v16M17 4v16" stroke-width="4"/>
+                <path class="play" d="M6 3v18l14-9Z" stroke="none" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+          <div class="channels" role="radiogroup" data-label="topics" aria-label="聊天室主題與詞彙表" hidden>
+            <label><input type="radio" name="channel" value="endfield" checked><svg aria-hidden="true"><use href="#mask"/></svg><span data-i18n="endfield">終末地</span></label>
+            <label><input type="radio" name="channel" value="general"><svg aria-hidden="true"><use href="#chat"/></svg><span data-i18n="general">日常</span></label>
+          </div>
+          <div class="viewport">
+            <div class="track">
+              <ol class="feed" id="chat-feed" data-label="messages" aria-label="留言範例">
+                <li data-initial="S"><b>Sora</b> <span lang="ja">ペリカ！</span></li>
+                <li data-initial="N"><b>natsu</b> <span lang="ja">管理人さん！</span></li>
+                <li data-initial="C"><b>Clover</b> <span lang="ja">かわいい！</span></li>
+                <li data-initial="R"><b>riku</b> <span lang="ja">引くしかない</span></li>
+                <li data-initial="M"><b>Maple</b> <span lang="ja">天井！？</span></li>
+                <li data-initial="K"><b>Kai</b> <span lang="ja">やばい！</span></li>
+                <li data-initial="M"><b>mori</b> <span lang="ja">チェンちゃん！</span></li>
+                <li data-initial="A"><b>Aoi</b> <span lang="ja">コラボ！？</span></li>
+              </ol>
+            </div>
+            <div class="divider" role="separator" tabindex="0" hidden
+                 data-label="divider" aria-label="翻譯分隔線" aria-controls="chat-feed" aria-orientation="horizontal"
+                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"
+                 data-tip="dragHint" title="往上拖看日文原文，往下拖看翻譯">
+              <span aria-hidden="true">
+                <svg viewBox="0 0 16 16"><path d="m4 6 4-4 4 4M4 10l4 4 4-4"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="settings" hidden>
+            <label for="target"><svg aria-hidden="true"><use href="#language"/></svg><span data-i18n="translateTo">翻譯成</span></label>
+            <div class="picker">
+              <select id="target">
+                <option value="en" lang="en">English</option>
+                <option value="zh-HK" lang="zh-HK">繁體中文（香港）</option>
+                <option value="zh-TW" lang="zh-TW" selected>繁體中文（台灣）</option>
+                <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+              </select>
+              <svg aria-hidden="true"><use href="#chevron"/></svg>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <section class="community" id="glossaries">
+      <div class="wrap split">
+        <div>
+          <h2 data-i18n="community">社群詞彙表</h2>
+          <p data-i18n="terms">《終末地》的玩家聊到抽卡時，「天井」指的是「保底」。有人打「チェンちゃん」，說的是「陳千語」。這些譯法都收錄在《終末地》的詞彙表裡。</p>
+          <p data-i18n="reactions">「草」這類常見的留言會直接翻成「笑死」。較長的句子則由 Chrome 翻譯。</p>
+          <p data-i18n="contribute">要新增內梗翻譯，可以在 GitHub 編輯詞彙表，或是開一個 Issue，附上日文原文、建議譯法和使用情境。其他遊戲的玩家也可以建立自己的詞彙表。</p>
+          <div class="actions">
+            <a class="button contribute" href="https://github.com/HumphreyKwok/chatterpreter/blob/main/CONTRIBUTING.md" data-en-href="#english"><span data-i18n="build">詞彙表編輯指南</span></a>
+            <a class="jump" href="https://github.com/HumphreyKwok/chatterpreter/issues/new?template=glossary.yml"><span data-i18n="suggest">在 GitHub 建議譯法</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
+        <div class="examples">
+          <div class="example-head">
+            <h3>終末地</h3>
+            <div class="stepper" hidden>
+              <button type="button" data-label="previous" aria-label="上一個範例"><svg aria-hidden="true"><use href="#down"/></svg></button>
+              <button type="button" data-label="next" aria-label="下一個範例"><svg aria-hidden="true"><use href="#down"/></svg></button>
+            </div>
+          </div>
+          <p lang="ja" aria-live="polite">引くしかない</p>
+          <dl>
+            <div><dt data-i18n="english">英文</dt><dd lang="en">Gotta pull</dd></div>
+            <div><dt><span data-i18n="traditional">繁體中文</span><span data-i18n="hongKong">香港</span></dt><dd lang="zh-HK">唔抽唔得</dd></div>
+            <div><dt><span data-i18n="traditional">繁體中文</span><span data-i18n="taiwan">台灣</span></dt><dd lang="zh-TW">非抽不可</dd></div>
+            <div><dt data-i18n="simplified">簡體中文</dt><dd lang="zh-Hans">非抽不可</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section class="wrap split questions" id="faq">
+      <h2 data-i18n="faq">常見問題</h2>
+      <div>
+        <details>
+          <summary data-i18n="requirements">需要什麼瀏覽器？</summary>
+          <p><span data-i18n="browser">需要電腦版 Chrome 138 以上，且能使用 Chrome 內建的翻譯功能。第一次翻譯時，Chrome 可能會請你下載語言套件。</span> <a data-i18n="guide" href="https://github.com/HumphreyKwok/chatterpreter#install-in-chrome" data-en-href="https://github.com/HumphreyKwok/chatterpreter/blob/main/README.en.md#install-in-chrome">如何用 ZIP 檔安裝</a></p>
+        </details>
+        <details>
+          <summary data-i18n="how">如何在 YouTube 上使用？</summary>
+          <p><span data-i18n="setup">打開直播或回放，點一下 Chrome 工具列上的面具，選好語言和詞彙表，再開啟</span> <strong lang="en">Translate Japanese chat</strong><span data-i18n="usage">。關掉這個選項，聊天室就會恢復原文。</span></p>
+          <p data-i18n="tryDivider">黃線只在這一頁的示範裡才有。暫停後把線上下拖過同一則留言，就能對照原文和譯文。</p>
+        </details>
+        <details>
+          <summary data-i18n="audio">也會翻譯直播主說的話嗎？</summary>
+          <p data-i18n="audioAnswer">不會。Chatterpreter 只翻譯聊天室裡的日文留言，直播的聲音和字幕都不會變。</p>
+        </details>
+        <details>
+          <summary data-i18n="privacy">Chatterpreter 會上傳我的資料嗎？</summary>
+          <p><span data-i18n="privacyAnswer">不會。Chatterpreter 不會上傳留言、譯文或設定。最近的譯文只暫存在記憶體裡，設定則保存在本機。Chrome 第一次翻譯時可能需要下載語言套件。直播和聊天室仍由 YouTube 提供。</span> <a data-i18n="notice" href="https://github.com/HumphreyKwok/chatterpreter/blob/main/PRIVACY.md" data-en-href="#english">隱私權聲明</a></p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p><span data-i18n="by">開發者</span> <a href="https://hinzik.dev/">Humphrey Kwok</a></p>
+      <p><span data-i18n="independent">本專案與 YouTube、Google、GRYPHLINE 及 Hypergryph 並無隸屬關係。</span> <a data-i18n="artwork" href="https://github.com/HumphreyKwok/chatterpreter/blob/main/ARTWORK.md" data-en-href="#english">面具圖案說明</a></p>
+      <a href="#top" class="back" data-label="top" aria-label="回到頁首"><svg aria-hidden="true"><use href="#down"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>
